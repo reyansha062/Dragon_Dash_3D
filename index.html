@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="google-site-verification" content="XTLG9lxikMYpd6OU7Rgeck51SUnNTI2NEt4I1RmgEq8" />
   <title>Dragon Dash 3D</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -38,6 +39,10 @@
       color: #f3f4f6;
       font-family: 'Inter', sans-serif;
       overflow: hidden;
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     .font-temple {
@@ -298,6 +303,10 @@
 
           <div class="flex flex-col gap-2 pt-1">
             <button id="resume-btn" class="btn-gold w-full py-3 rounded-xl text-sm uppercase">Resume Escape</button>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="pause-howto-btn" class="py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-amber-300 text-xs font-bold transition">📖 How to Play</button>
+              <button id="pause-name-btn" class="py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold transition">✏️ Change Name</button>
+            </div>
             <button id="quit-to-menu-btn" class="w-full py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 text-sm font-semibold transition">Main Menu</button>
           </div>
         </div>
@@ -331,8 +340,14 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
-            <button id="open-share-btn" class="obsidian-panel hover:border-amber-400/60 rounded-xl px-3 py-1.5 text-xs font-bold text-amber-300 flex items-center gap-1.5 transition">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <button id="open-howto-btn" class="obsidian-panel hover:border-amber-400/60 rounded-xl px-2.5 py-1.5 text-xs font-bold text-zinc-200 flex items-center gap-1 transition">
+              <span>📖</span><span>How to Play</span>
+            </button>
+            <button id="open-leaderboard-btn" class="obsidian-panel hover:border-amber-400/60 rounded-xl px-2.5 py-1.5 text-xs font-bold text-amber-300 flex items-center gap-1 transition">
+              <span>🏆</span><span>Top 10</span>
+            </button>
+            <button id="open-share-btn" class="obsidian-panel hover:border-amber-400/60 rounded-xl px-2.5 py-1.5 text-xs font-bold text-amber-300 flex items-center gap-1 transition">
               <span>📲</span><span>Share / QR</span>
             </button>
 
@@ -361,13 +376,14 @@
             <!-- Explorer Nickname + Live Biome Switcher -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div class="flex items-center justify-between gap-2 bg-black/45 border border-zinc-800 rounded-xl px-3 py-1.5">
-                <div class="flex items-center gap-2 flex-1">
+                <div class="flex items-center gap-2 flex-1 min-w-0">
                   <span class="text-sm">🧭</span>
-                  <div class="flex-1">
+                  <div class="flex-1 min-w-0">
                     <label for="player-name-input" class="block text-[9px] uppercase tracking-wider text-zinc-400 font-bold">Explorer Name</label>
                     <input id="player-name-input" type="text" maxlength="16" placeholder="DragonRunner" class="w-full bg-transparent text-xs font-bold text-white focus:outline-none placeholder-zinc-600" />
                   </div>
                 </div>
+                <button id="save-name-inline-btn" title="Save Explorer Name" class="px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-500/40 text-[10px] font-bold text-amber-300 transition shrink-0">Save</button>
               </div>
 
               <!-- Live Biome Switcher -->
@@ -418,7 +434,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
               <div class="sm:col-span-8">
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Runner &amp; Dragon Theme</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Runner Cloak Theme</span>
                   <span id="skin-status-label" class="text-[10px] text-emerald-400 font-medium">Equipped</span>
                 </div>
                 <div id="skin-selector-grid" class="grid grid-cols-4 gap-1.5">
@@ -466,7 +482,10 @@
               Caught by the Temple Dragon
             </div>
             <h2 class="font-temple text-3xl sm:text-4xl font-black text-white tracking-wide">RUN ENDED</h2>
-            <p class="text-xs text-zinc-400 mt-0.5">Explorer: <strong id="go-player-name" class="text-amber-300">Explorer</strong></p>
+            <p class="text-xs text-zinc-400 mt-0.5 flex items-center justify-center gap-1.5">
+              <span>Explorer: <strong id="go-player-name" class="text-amber-300">Explorer</strong></span>
+              <button id="go-edit-name-btn" class="px-1.5 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-[10px] text-zinc-200 font-semibold transition">✏️ Edit</button>
+            </p>
           </div>
 
           <div id="new-record-badge" class="hidden py-1.5 px-4 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
@@ -497,10 +516,13 @@
             <button id="play-again-btn" class="btn-gold flex-1 py-3 rounded-2xl text-sm uppercase tracking-wider">
               ↻ Run Again
             </button>
-            <button id="go-share-btn" class="py-3 px-4 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-sm font-bold transition">
+            <button id="go-leaderboard-btn" class="py-3 px-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-amber-500/40 text-amber-300 text-sm font-bold transition">
+              🏆 Top 10
+            </button>
+            <button id="go-share-btn" class="py-3 px-3.5 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-sm font-bold transition">
               📲 Share
             </button>
-            <button id="go-menu-btn" class="py-3 px-4 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-sm font-bold transition">
+            <button id="go-menu-btn" class="py-3 px-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-sm font-bold transition">
               Menu
             </button>
           </div>
@@ -508,6 +530,69 @@
 
         <div class="text-center">
           <span class="text-[11px] text-zinc-400 tracking-wide">Created by reyansha062</span>
+        </div>
+      </div>
+
+      <!-- HOW TO PLAY MODAL -->
+      <div id="howto-modal" class="hidden absolute inset-0 z-40 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="obsidian-panel rounded-3xl p-5 sm:p-6 max-w-md w-full text-left space-y-4 border-amber-400/40 max-h-[90vh] overflow-y-auto">
+          <div class="flex items-center justify-between">
+            <h3 class="font-temple text-lg sm:text-xl font-black text-amber-400 tracking-wide">📖 HOW TO PLAY</h3>
+            <button id="close-howto-btn" class="w-7 h-7 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white text-xs font-bold">✕</button>
+          </div>
+
+          <div class="space-y-3 text-xs text-zinc-300">
+            <div class="bg-black/45 border border-zinc-800 rounded-2xl p-3 space-y-1.5">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400">💻 Laptop &amp; 📱 Mobile Controls</div>
+              <p><strong class="text-white">Turn 90° / Switch Lanes:</strong> Press <span class="text-amber-300 font-bold">A / D</span> or <span class="text-amber-300 font-bold">◀ / ▶</span> (or swipe Left/Right). Pressing slightly before an intersection buffers your turn for 250ms so corners trigger cleanly.</p>
+              <p><strong class="text-white">Jump &amp; Slide:</strong> Press <span class="text-amber-300 font-bold">W / ▲ / Space</span> to leap over fire pits, rollers, and gaps. Press <span class="text-amber-300 font-bold">S / ▼</span> to slide under low stone archways.</p>
+            </div>
+
+            <div class="bg-black/45 border border-zinc-800 rounded-2xl p-3 space-y-1.5">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">🪙 Coins &amp; Golden Surge</div>
+              <p><strong class="text-amber-300">Gold (+1)</strong>, <strong class="text-rose-400">Ruby (+2)</strong>, and <strong class="text-sky-300">Sapphire (+3)</strong> coins boost your score and fill the <strong class="text-amber-300">SURGE</strong> meter.</p>
+              <p>At 100%, <strong class="text-amber-300">Golden Surge</strong> activates a protective shield, auto-coin magnet, and 2x score multiplier for 7 seconds.</p>
+            </div>
+
+            <div class="bg-black/45 border border-zinc-800 rounded-2xl p-3 space-y-1.5">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">🐉 The Dragon &amp; Turn Safe Zones</div>
+              <p><strong class="text-white">Stumbles:</strong> Clipping an obstacle slows you down and brings the Red Temple Dragon right behind you—stumbling a second time before recovering ends your run.</p>
+              <p><strong class="text-white">Safe Turn Buffers:</strong> Traps never spawn within <span class="text-emerald-300 font-bold">2.0m (Easy)</span>, <span class="text-amber-300 font-bold">1.0m (Medium)</span>, or <span class="text-red-300 font-bold">0.5m (Hard)</span> before or after any 90° turn.</p>
+            </div>
+          </div>
+
+          <button id="howto-gotit-btn" class="btn-gold w-full py-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider">Got It — Ready to Run</button>
+        </div>
+      </div>
+
+      <!-- CHANGE EXPLORER NAME MODAL -->
+      <div id="name-modal" class="hidden absolute inset-0 z-40 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="obsidian-panel rounded-3xl p-5 sm:p-6 max-w-sm w-full text-center space-y-4 border-amber-400/40">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Explorer Profile</span>
+            <button id="close-name-btn" class="w-7 h-7 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white text-xs font-bold">✕</button>
+          </div>
+          <h3 class="font-temple text-xl font-black text-white">CHANGE EXPLORER NAME</h3>
+          <p class="text-xs text-zinc-400">Your name updates across your device profile, challenge card, and leaderboard.</p>
+          <input id="modal-name-input" type="text" maxlength="16" placeholder="Enter Explorer Name" class="w-full px-4 py-3 rounded-xl bg-black/60 border border-amber-500/40 text-center text-sm font-bold text-white focus:outline-none focus:border-amber-400" />
+          <button id="save-modal-name-btn" class="btn-gold w-full py-3 rounded-xl text-xs sm:text-sm uppercase tracking-wider">Save Name</button>
+        </div>
+      </div>
+
+      <!-- TOP 10 LEADERBOARD MODAL -->
+      <div id="leaderboard-modal" class="hidden absolute inset-0 z-40 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="obsidian-panel rounded-3xl p-5 sm:p-6 max-w-md w-full text-center space-y-4 border-amber-400/40">
+          <div class="flex items-center justify-between">
+            <span id="lb-sync-badge" class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">● Saved Locally</span>
+            <button id="close-leaderboard-btn" class="w-7 h-7 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white text-xs font-bold">✕</button>
+          </div>
+          <div>
+            <h3 class="font-temple text-xl sm:text-2xl font-black text-amber-400 tracking-wide">🏆 TOP 10 EXPLORERS</h3>
+            <p class="text-[11px] text-zinc-400">Highest endless runs recorded</p>
+          </div>
+          <div id="leaderboard-list" class="space-y-1.5 max-h-64 overflow-y-auto text-left pr-1">
+            <!-- Populated dynamically from real runs only -->
+          </div>
         </div>
       </div>
 
@@ -557,9 +642,10 @@
      *  - Explicit Focus Management so Keyboard Arrows & WASD never stall
      *  - Difficulty-Scaled Trap-Free Turn Safe Zones:
      *      Easy = 2.0m | Medium = 1.0m | Hard = 0.5m (before & after every turn)
-     *  - Detailed Articulated Explorer Runner & Winged Fire-Breathing Temple Dragon
+     *  - Detailed Articulated Explorer Runner & Crimson Red Winged Temple Dragon
      *  - Live Biome Switcher (Molten Gold, Sunlit Emerald Ruins, Cyberpunk Neon Grid)
      *  - Progressive Speed Curve + Live Speed Pace Selector (0.75x - 1.5x)
+     *  - How to Play Guide, Explorer Name Change & Save, and Empty-Start Top 10 Leaderboard
      * ============================================================================
      */
 
@@ -569,10 +655,10 @@
     const STORAGE_KEY = 'dragon_dash_3d_v1';
 
     const RUNNER_SKINS = [
-      { id: 'amber', name: 'Sun Explorer', cost: 0, tunic: 0xd97706, cape: 0xfef08a, dragonScale: 0x991b1b, dragonWing: 0xea580c, glow: '#f59e0b' },
-      { id: 'crimson', name: 'Ruby Knight', cost: 150, tunic: 0xdc2626, cape: 0xfca5a5, dragonScale: 0x1e1b4b, dragonWing: 0x6366f1, glow: '#ef4444' },
-      { id: 'jade', name: 'Jade Warden', cost: 350, tunic: 0x059669, cape: 0x6ee7b7, dragonScale: 0x064e3b, dragonWing: 0x10b981, glow: '#10b981' },
-      { id: 'frost', name: 'Frost Drake', cost: 700, tunic: 0x0284c7, cape: 0xbae6fd, dragonScale: 0x0f172a, dragonWing: 0x38bdf8, glow: '#38bdf8' }
+      { id: 'amber', name: 'Sun Explorer', cost: 0, tunic: 0xd97706, cape: 0xfef08a, glow: '#f59e0b' },
+      { id: 'crimson', name: 'Ruby Knight', cost: 150, tunic: 0xdc2626, cape: 0xfca5a5, glow: '#ef4444' },
+      { id: 'jade', name: 'Jade Warden', cost: 350, tunic: 0x059669, cape: 0x6ee7b7, glow: '#10b981' },
+      { id: 'frost', name: 'Frost Drake', cost: 700, tunic: 0x0284c7, cape: 0xbae6fd, glow: '#38bdf8' }
     ];
 
     const BIOME_CONFIGS = {
@@ -691,18 +777,99 @@
       difficulty: 'medium',
       speedPace: 1.0,
       graphicsQuality: window.innerWidth < 768 ? 'medium' : 'high',
-      soundEnabled: true
+      soundEnabled: true,
+      leaderboard: []
     };
 
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) saveData = { ...saveData, ...JSON.parse(raw) };
+      if (raw) {
+        saveData = { ...saveData, ...JSON.parse(raw) };
+        if (!Array.isArray(saveData.leaderboard)) saveData.leaderboard = [];
+      }
     } catch (e) {}
+
+    let cloudSyncStatus = 'local';
 
     function persistSave() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
       } catch (e) {}
+      syncProfileToBackend();
+    }
+
+    function recordRunToLeaderboard(score, distance) {
+      if (score <= 0 && distance <= 0) return;
+      const name = (saveData.playerName || 'Explorer').trim() || 'Explorer';
+      const entry = {
+        name,
+        score: Math.floor(score),
+        distance: Math.floor(distance),
+        ts: Date.now()
+      };
+      saveData.leaderboard = [...(saveData.leaderboard || []), entry]
+        .sort((a, b) => b.score - a.score || b.distance - a.distance)
+        .slice(0, 10);
+      persistSave();
+    }
+
+    async function syncProfileToBackend() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const cfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+        if (!cfg || !cfg.apiKey) return;
+
+        const [{ initializeApp, getApps }, { getAuth, signInAnonymously }, { getFirestore, doc, setDoc, collection, getDocs, query, orderBy, limit }] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+        ]);
+
+        const app = getApps().length ? getApps()[0] : initializeApp(cfg);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const cred = await signInAnonymously(auth);
+        const uid = cred.user.uid;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'dragon-dash-3d';
+
+        await setDoc(doc(db, 'artifacts', appId, 'users', uid, 'profile', 'save'), {
+          playerName: saveData.playerName,
+          highScore: saveData.highScore,
+          bestDistance: saveData.bestDistance,
+          totalCoins: saveData.totalCoins,
+          unlockedSkins: saveData.unlockedSkins,
+          selectedSkin: saveData.selectedSkin,
+          updatedAt: Date.now()
+        }, { merge: true });
+
+        if (saveData.highScore > 0) {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard', uid), {
+            name: saveData.playerName || 'Explorer',
+            score: Math.floor(saveData.highScore),
+            distance: Math.floor(saveData.bestDistance),
+            updatedAt: Date.now()
+          }, { merge: true });
+        }
+
+        const q = query(collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard'), orderBy('score', 'desc'), limit(10));
+        const snap = await getDocs(q);
+        const cloudEntries = [];
+        snap.forEach(d => {
+          const v = d.data();
+          if (v && v.score > 0) cloudEntries.push({ name: v.name || 'Explorer', score: v.score, distance: v.distance || 0 });
+        });
+
+        if (cloudEntries.length > 0) {
+          saveData.leaderboard = cloudEntries;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData)); } catch (e) {}
+        }
+
+        cloudSyncStatus = 'cloud';
+        const badge = document.getElementById('lb-sync-badge');
+        if (badge) badge.textContent = '● Cloud Synced';
+      } catch (e) {
+        cloudSyncStatus = 'local';
+      }
     }
 
     // --------------------------------------------------------------------------
@@ -1036,7 +1203,7 @@
     }
 
     // --------------------------------------------------------------------------
-    // 5. DETAILED ARTICULATED EXPLORER RUNNER & WINGED TEMPLE DRAGON
+    // 5. DETAILED ARTICULATED EXPLORER RUNNER & CRIMSON RED TEMPLE DRAGON
     // --------------------------------------------------------------------------
     const playerGroup = new THREE.Group();
     scene.add(playerGroup);
@@ -1173,22 +1340,22 @@
     playerGroup.add(shieldAura);
 
     // --------------------------------------------------------------------------
-    // ARTICULATED WINGED TEMPLE DRAGON CHASER
+    // ARTICULATED CRIMSON RED WINGED TEMPLE DRAGON CHASER
     // --------------------------------------------------------------------------
     const dragonGroup = new THREE.Group();
     scene.add(dragonGroup);
 
-    const dragonScaleMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.42, metalness: 0.55 });
+    const dragonScaleMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4, metalness: 0.48 });
     const dragonBellyMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.5, metalness: 0.6 });
     const dragonWingMat = new THREE.MeshStandardMaterial({
-      color: 0xea580c,
-      emissive: 0x9a3412,
-      emissiveIntensity: 0.45,
+      color: 0xef4444,
+      emissive: 0x991b1b,
+      emissiveIntensity: 0.55,
       roughness: 0.4,
       side: THREE.DoubleSide
     });
     const dragonEyeMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
-    const dragonHornMat = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.3, metalness: 0.8 });
+    const dragonHornMat = new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.3, metalness: 0.7 });
 
     // Dragon Torso & Armored Chest
     const dragonTorso = new THREE.Mesh(new THREE.BoxGeometry(1.65, 1.25, 2.5), dragonScaleMat);
@@ -1292,9 +1459,10 @@
       tunicMat.color.setHex(skin.tunic);
       capeMat.color.setHex(skin.cape);
       capeMat.emissive.setHex(skin.tunic);
-      dragonScaleMat.color.setHex(skin.dragonScale);
-      dragonWingMat.color.setHex(skin.dragonWing);
-      dragonWingMat.emissive.setHex(skin.dragonScale);
+      // Keep the pursuing Temple Dragon crimson red
+      dragonScaleMat.color.setHex(0xdc2626);
+      dragonWingMat.color.setHex(0xef4444);
+      dragonWingMat.emissive.setHex(0x991b1b);
     }
 
     // --------------------------------------------------------------------------
@@ -1726,11 +1894,15 @@
     const pauseOverlay = document.getElementById('pause-overlay');
     const gameoverOverlay = document.getElementById('gameover-overlay');
     const shareModal = document.getElementById('share-modal');
+    const howtoModal = document.getElementById('howto-modal');
+    const nameModal = document.getElementById('name-modal');
+    const leaderboardModal = document.getElementById('leaderboard-modal');
     const turnPrompt = document.getElementById('turn-prompt');
     const dangerVignette = document.getElementById('danger-vignette');
     const guardianAlert = document.getElementById('guardian-alert');
     const toastBanner = document.getElementById('toast-banner');
     const playerNameInput = document.getElementById('player-name-input');
+    const modalNameInput = document.getElementById('modal-name-input');
 
     let toastTimeout = null;
     function showToast(msg) {
@@ -1891,6 +2063,49 @@
       document.getElementById('menu-total-coins').textContent = saveData.totalCoins.toLocaleString();
       document.getElementById('hud-sound-icon').textContent = saveData.soundEnabled ? '🔊' : '🔇';
       playerNameInput.value = saveData.playerName || 'Explorer';
+      document.getElementById('go-player-name').textContent = saveData.playerName || 'Explorer';
+    }
+
+    function saveExplorerName(newNameRaw) {
+      const cleaned = (newNameRaw || '').trim().slice(0, 16) || 'Explorer';
+      saveData.playerName = cleaned;
+      persistSave();
+      refreshMenuStats();
+      showToast(`Explorer Name saved: ${cleaned}`);
+    }
+
+    function openLeaderboardModal() {
+      const listEl = document.getElementById('leaderboard-list');
+      const badge = document.getElementById('lb-sync-badge');
+      badge.textContent = cloudSyncStatus === 'cloud' ? '● Cloud Synced' : '● Saved Locally';
+
+      const entries = (saveData.leaderboard || []).filter(e => e && e.score > 0);
+      if (entries.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-8 px-4 text-center bg-black/45 border border-zinc-800 rounded-2xl">
+            <div class="text-2xl mb-1.5">🐉</div>
+            <div class="text-xs font-bold text-zinc-200">No runs recorded yet</div>
+            <div class="text-[11px] text-zinc-400 mt-1">Finish a run to claim #1 on the leaderboard!</div>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = entries.map((e, idx) => {
+          const rankColor = idx === 0 ? 'text-amber-300' : idx === 1 ? 'text-zinc-200' : idx === 2 ? 'text-amber-600' : 'text-zinc-400';
+          return `
+            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-black/50 border border-zinc-800/90 text-xs">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="font-black ${rankColor} w-5">#${idx + 1}</span>
+                <span class="font-bold text-white truncate">${e.name}</span>
+              </div>
+              <div class="flex items-center gap-3 shrink-0 tabular-nums">
+                <span class="text-zinc-400">${Math.floor(e.distance)}m</span>
+                <span class="font-extrabold text-amber-400">${Math.floor(e.score).toLocaleString()}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      leaderboardModal.classList.remove('hidden');
     }
 
     // --------------------------------------------------------------------------
@@ -1910,7 +2125,7 @@
 
       const baseUrl = window.location.href.startsWith('http')
         ? window.location.href.split('?')[0]
-        : 'https://dragon-dash-3d.game/play';
+        : 'https://reyansha062.github.io/Dragon_Dash_3D/';
       const shareUrl = `${baseUrl}?challenger=${encodeURIComponent(name)}&targetScore=${Math.floor(saveData.highScore)}`;
 
       try {
@@ -2011,6 +2226,9 @@
       gameoverOverlay.classList.add('hidden');
       pauseOverlay.classList.add('hidden');
       shareModal.classList.add('hidden');
+      howtoModal.classList.add('hidden');
+      nameModal.classList.add('hidden');
+      leaderboardModal.classList.add('hidden');
       hudLayer.classList.remove('hidden');
       dangerVignette.style.opacity = '0';
       guardianAlert.classList.add('hidden');
@@ -2034,7 +2252,7 @@
       if (isNewRecord) saveData.highScore = finalScore;
       if (finalDist > saveData.bestDistance) saveData.bestDistance = finalDist;
       saveData.totalCoins += runStats.coins;
-      persistSave();
+      recordRunToLeaderboard(finalScore, finalDist);
 
       hudLayer.classList.add('hidden');
       turnPrompt.classList.add('hidden');
@@ -2191,7 +2409,7 @@
     // 12. INPUT LISTENERS (KEYBOARD + SWIPE GESTURES + ON-SCREEN CONTROLS)
     // --------------------------------------------------------------------------
     document.addEventListener('keydown', e => {
-      if (document.activeElement === playerNameInput) return;
+      if (document.activeElement === playerNameInput || document.activeElement === modalNameInput) return;
 
       if (gameState === STATE.PLAYING) {
         if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
@@ -2524,7 +2742,7 @@
       }
 
       // ------------------------------------------------------------------------
-      // ANIMATE EXPLORER RUNNER & WINGED DRAGON
+      // ANIMATE EXPLORER RUNNER & CRIMSON RED WINGED DRAGON
       // ------------------------------------------------------------------------
       playerGroup.position.copy(runStats.playerWorldPos);
       playerGroup.position.y = runStats.yPos;
@@ -2575,7 +2793,7 @@
         capeLowerPivot.rotation.x = 0.18 + Math.cos(runStats.runAnimClock * 1.8) * 0.18;
       }
 
-      // Animate Pursuing Winged Temple Dragon
+      // Animate Pursuing Crimson Red Winged Temple Dragon
       const dragonDist = runStats.stumbleLevel === 1 ? 3.4 : 8.8;
       dragonGroup.position
         .copy(runStats.playerWorldPos)
@@ -2680,6 +2898,34 @@
       saveData.playerName = e.target.value.slice(0, 16) || 'Explorer';
       persistSave();
     });
+
+    document.getElementById('save-name-inline-btn').addEventListener('click', () => {
+      saveExplorerName(playerNameInput.value);
+    });
+
+    function openNameModal() {
+      modalNameInput.value = saveData.playerName || 'Explorer';
+      nameModal.classList.remove('hidden');
+      setTimeout(() => modalNameInput.focus(), 50);
+    }
+
+    document.getElementById('pause-name-btn').addEventListener('click', openNameModal);
+    document.getElementById('go-edit-name-btn').addEventListener('click', openNameModal);
+    document.getElementById('close-name-btn').addEventListener('click', () => nameModal.classList.add('hidden'));
+    document.getElementById('save-modal-name-btn').addEventListener('click', () => {
+      saveExplorerName(modalNameInput.value);
+      nameModal.classList.add('hidden');
+    });
+
+    // How to Play & Top 10 Leaderboard Modals
+    document.getElementById('open-howto-btn').addEventListener('click', () => howtoModal.classList.remove('hidden'));
+    document.getElementById('pause-howto-btn').addEventListener('click', () => howtoModal.classList.remove('hidden'));
+    document.getElementById('close-howto-btn').addEventListener('click', () => howtoModal.classList.add('hidden'));
+    document.getElementById('howto-gotit-btn').addEventListener('click', () => howtoModal.classList.add('hidden'));
+
+    document.getElementById('open-leaderboard-btn').addEventListener('click', openLeaderboardModal);
+    document.getElementById('go-leaderboard-btn').addEventListener('click', openLeaderboardModal);
+    document.getElementById('close-leaderboard-btn').addEventListener('click', () => leaderboardModal.classList.add('hidden'));
 
     // Live Biome Switcher
     document.querySelectorAll('.biome-btn').forEach(btn => {
@@ -2798,6 +3044,7 @@
       handleResize();
       lastFrameTime = performance.now();
       requestAnimationFrame(animateLoop);
+      syncProfileToBackend();
     };
   </script>
 </body>
